@@ -1,58 +1,90 @@
-# LexGuard — Hybrid Contract Risk & Compliance Auditor
+# ⚖️ LexGuard — Hybrid Contract Risk & Compliance Auditor
 
-LexGuard is a full-stack contract review tool that parses `.pdf`, `.docx`, and `.txt` agreements, flags risky clauses using a hybrid ML + rule-based pipeline, highlights missing protective provisions, and provides an interactive React/Vite audit dashboard with an AI advisory assistant and browser voice guidance.
+<div align="center">
 
-## Key Features
+**AI-assisted contract review with hybrid ML + rule-based risk scoring, missing-clause detection, Gemini advisory chat, and browser voice guidance.**
 
-- **Multi-Format Contract Parsing:** Extracts text from PDF, DOCX, and TXT files for section-by-section review.
-- **Hybrid Risk Classification:** Combines a lazy-loaded `clause_classifier.joblib` (TF-IDF + Logistic Regression) with rule/keyword checks and fallback handling, exposing `source`, `confidence`, and `ml_model_loaded` telemetry in the UI.
-- **Missing Clause Checks:** Flags omitted standard protections such as Confidentiality and Severability.
-- **Executive Audit Dashboard:** Filter by severity, search findings, jump to source sections, and inspect risk proportions.
-- **AI Advisory Chat & Voice Guidance:** Multi-session `/chat` endpoint powered by Gemini (`gemini-2.5-flash`) with static fallback responses, paired with browser `speechSynthesis` audio playback.
-- **Single-Command Local Runner:** Uses `concurrently` from the project root (`npm start`) to start FastAPI and Vite together.
+![Python](https://img.shields.io/badge/Backend-FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white) ![React](https://img.shields.io/badge/Frontend-React%20%2B%20Vite-61DAFB?style=flat-square&logo=react&logoColor=black) ![scikit-learn](https://img.shields.io/badge/ML-TF--IDF%20%2B%20LogReg-F7931E?style=flat-square&logo=scikit-learn&logoColor=white) ![Gemini](https://img.shields.io/badge/Advisory-Gemini%202.5%20Flash-4285F4?style=flat-square&logo=googlegemini&logoColor=white)
 
-## Project Structure
+</div>
 
+---
+
+## ✨ Key Features
+
+* 📄 **Multi-Format Parsing:** Extracts clauses from `.pdf`, `.docx`, and `.txt` contracts for section-by-section review.
+* 🧠 **Hybrid Risk Classification:** Combines a lazy-loaded `clause_classifier.joblib` (TF-IDF + Logistic Regression) with rule/keyword checks and fallbacks, surfacing `source`, `confidence`, and `ml_model_loaded` telemetry.
+* 🚨 **Missing Clause Checks:** Flags omitted baseline protections such as **Confidentiality** and **Severability**.
+* 📊 **Executive Audit Dashboard:** Filter findings by severity, search clauses, jump straight to source sections, and inspect risk proportions.
+* 🤖 **AI Advisory Chat:** Multi-session `/chat` endpoint powered by Gemini (`gemini-2.5-flash`) with static fallback responses.
+* 🔊 **Audio Guidance:** Uses browser `speechSynthesis` out of the box (no custom Hindi/bilingual TTS routing yet).
+* ⚡ **One-Command Runner:** Uses `concurrently` from the repo root (`npm start`) to launch FastAPI and Vite together.
+
+---
+
+## 🗂️ Project Structure
+
+```text
 legal-contract-analyzer/
-├── backend/
-│   ├── main.py                        # FastAPI app (/health, /analyze, /chat)
-│   └── models/
-│       └── clause_classifier.joblib   # Lazy-loaded ML classifier artifact
-├── frontend/
-│   ├── index.html
-│   ├── package.json
-│   ├── vite.config.*
-│   └── src/
-│       ├── App.jsx
-│       └── App.css
-├── package.json                       # Root concurrently runner (npm start)
-├── .gitignore
-└── README.md
+├── 📁 backend/
+│   ├── 📄 main.py                        # FastAPI app (/health, /analyze, /chat)
+│   └── 📁 models/
+│       └── 📦 clause_classifier.joblib   # Lazy-loaded ML classifier artifact
+├── 📁 frontend/
+│   ├── 📄 index.html
+│   ├── 📄 package.json
+│   ├── 📄 vite.config.*
+│   └── 📁 src/
+│       ├── ⚛️ App.jsx
+│       └── 🎨 App.css
+├── 📄 package.json                       # Root concurrently runner (npm start)
+├── 🙈 .gitignore
+└── 📖 README.md
+```
 
-## Setup
+---
 
-### 1. Environment Variables
-Create a `.env` file in the project root (do not commit it):
+## 🛠️ Setup & Installation
 
+### 1️⃣ Environment Variables
+
+Create a `.env` file in the project root (never commit it):
+
+```env
 GEMINI_API_KEY=your_gemini_api_key_here
+```
 
-### 2. Backend Dependencies
+### 2️⃣ Backend Dependencies
+
+```cmd
 py -m pip install fastapi uvicorn python-multipart pymupdf python-docx scikit-learn joblib google-genai pydantic
+```
 
-### 3. Frontend Dependencies
+### 3️⃣ Frontend Dependencies
+
+```cmd
 npm install
 npm --prefix frontend install
+```
 
-## Running the App
+---
+
+## 🚀 Running Locally
 
 From the project root:
 
+```cmd
 npm start
+```
 
-- **Backend API:** http://127.0.0.1:8000 (`/health`, `/docs`, `/analyze`, `/chat`)
-- **Frontend UI:** http://localhost:5173
+| Service | URL | Notes |
+| :--- | :--- | :--- |
+| 🖥️ **Frontend UI** | `http://localhost:5173` | Vite dev server |
+| ⚙️ **Backend API** | `http://127.0.0.1:8000` | `/health`, `/docs`, `/analyze`, `/chat` |
 
-## Notes & Current Scope
+---
 
-- Browser `speechSynthesis` is currently used as-is without custom Hindi/bilingual TTS voice routing.
-- Keep `.env`, virtual environments, `node_modules/`, local SQLite/DB files, and large raw datasets (such as `data/CUAD_v1/`) out of version control.
+## 📌 Scope & Repo Hygiene
+
+* 🎙️ **Voice scope:** Browser `speechSynthesis` runs as-is without custom Hindi/bilingual voice switching.
+* 🔒 **Keep out of Git:** `.env`, virtual environments, `node_modules/`, local SQLite/DB files, and large raw datasets (such as `data/CUAD_v1/`).
